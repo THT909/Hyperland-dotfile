@@ -59,6 +59,7 @@ window#waybar {
 #clock,
 #battery,
 #network,
+#bluetooth,
 #pulseaudio,
 #backlight,
 #cpu,
@@ -73,6 +74,13 @@ window#waybar {
 /* Module colors */
 #network {
     color: @blue;
+}
+#bluetooth.connected {
+    color: @green;
+}
+
+#bluetooth.disabled {
+    color: @overlay0;
 }
 
 #pulseaudio {

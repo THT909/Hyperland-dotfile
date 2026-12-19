@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+DOT="$HOME/dotfiles"
+
+if [[ ! -d "$DOT/.git" ]]; then
+    echo "Loi: Khong tim thay Git repository tai $DOT"
+    exit 1
+fi
+
+copy_dir() {
+    local src="$1"
+    local dst="$2"
+
+    if [[ -d "$src" ]]; then
+        mkdir -p "$dst"
+        cp -a "$src/." "$dst/"
+        echo "OK: $(basename "$src")"
+    else
+        echo "Bo qua: $src khong ton tai"
+    fi
+}
+
+echo "=== Dong bo Hyprland ==="
+copy_dir "$HOME/.config/hypr" "$DOT/hypr"
+
+echo "=== Dong bo Waybar ==="
+copy_dir "$HOME/.config/waybar" "$DOT/waybar"
+
+echo "=== Dong bo Rofi ==="
+copy_dir "$HOME/.config/rofi" "$DOT/rofi"
+
+echo "=== Dong bo Kitty ==="
+copy_dir "$HOME/.config/kitty" "$DOT/kitty"
+
+echo "=== Dong bo scripts ==="
+copy_dir "$HOME/.local/bin" "$DOT/local-bin"
+
+echo
+echo "=== Git status ==="
+cd "$DOT"
+git status --short
+
+echo
+echo "Dong bo hoan tat!"
+echo "Hay kiem tra thay doi truoc khi commit va push."

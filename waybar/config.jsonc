@@ -1,4 +1,3 @@
-
 {
     "layer": "top",
     "position": "top",
@@ -8,17 +7,13 @@
     "margin-left": 8,
     "margin-right": 8,
 
-    "modules-left": [
-        "hyprland/workspaces",
-        "hyprland/window"
-    ],
+    "modules-left": ["hyprland/workspaces", "hyprland/window"],
 
-    "modules-center": [
-        "clock"
-    ],
+    "modules-center": ["clock"],
 
     "modules-right": [
         "network",
+        "bluetooth",
         "pulseaudio",
         "backlight",
         "battery",
@@ -50,7 +45,7 @@
         "format": "  {:%H:%M    %d/%m/%Y}",
         "tooltip": true,
         "on-click": "gnome-calendar",
-	"on-click-right": "pkill -x gnome-calendar"
+        "on-click-right": "pkill -x gnome-calendar"
     },
 
     "network": {
@@ -59,9 +54,20 @@
         "format-disconnected": "󰖪  Offline",
         "tooltip-format": "{ifname}: {ipaddr}\nSignal: {signalStrength}%",
         "on-click": "nm-connection-editor",
-	"on-click-right": "pkill -f '^nm-connection-editor$'",
-	"interval": 5
+        "on-click-right": "pkill -f '^nm-connection-editor$'",
+        "interval": 5
     },
+
+    // "pulseaudio": {
+    //     "format": "  {volume}%",
+    //     "format-muted": "󰝟  Muted",
+    //     "format-bluetooth": "󰂯  {volume}%",
+    //     "format-bluetooth-muted": "󰂲  Muted",
+    //     "tooltip": true,
+    //     "scroll-step": 5,
+    //     "on-click": "pavucontrol",
+    //     "on-click-right": "pkill -x pavucontrol"
+    // },
 
     "pulseaudio": {
         "format": "  {volume}%",
@@ -70,10 +76,11 @@
         "format-bluetooth-muted": "󰂲  Muted",
         "tooltip": true,
         "scroll-step": 5,
+        "on-scroll-down": "pactl set-sink-mute @DEFAULT_SINK@ 1",
+        "on-scroll-up": "bash -c 'pactl set-sink-mute @DEFAULT_SINK@ 0 && pactl set-sink-volume @DEFAULT_SINK@ +5%'",
         "on-click": "pavucontrol",
         "on-click-right": "pkill -x pavucontrol"
     },
-
     "backlight": {
         "format": "󰃠  {percent}%",
         "device": "amdgpu_bl0",
@@ -103,5 +110,14 @@
     "tray": {
         "icon-size": 16,
         "spacing": 8
+    },
+    "bluetooth": {
+        "format": "  {status}",
+        "format-connected": "  {device_alias}",
+        "format-disabled": "󰂲  Off",
+        "tooltip-format": "{controller_alias}\n{num_connections} connected",
+        "on-click": "bash -c 'if bluetoothctl show | grep -q \"Powered: yes\"; then bluetoothctl power off; else bluetoothctl power on; fi'",
+        "on-double-click": "blueman-manager",
+        "on-click-right": "bluetoothctl power on"
     }
 }
