@@ -246,13 +246,43 @@ hyprctl reload
 After changing desktop configurations:
 
 ```bash
+sync-dotfiles
 cd ~/dotfiles
 
 git add .
 git commit -m "Update desktop configuration"
 git push
 ```
+(If you don't have scrpit sysnc file )
+{
+mkdir -p ~/.local/bin
+ 
+cat > ~/.local/bin/sync-dotfiles <<'EOF'
+#!/usr/bin/env bash
+set -Eeuo pipefail
+ 
+DOT="$HOME/dotfiles"
+ 
+if [[ ! -d "$DOT/.git" ]]; then
+    echo "Loi: Khong tim thay Git repository tai $DOT"
+    exit 1
+fi
+ 
+copy_dir() {
+    local src="$1"
+    local dst="$2"
+ 
+    if [[ -d "$src" ]]; then
+        mkdir -p "$dst"
+        cp -a "$src/." "$dst/"
+        echo "OK: $(basename "$src")"
+    else
+        echo "Bo qua: $src khong ton tai"
+    fi
+}
 
+chmod +x ~/.local/bin/sync-dotfileshi commit va push."
+} 
 ## Notes
 
 - Keep GNOME and GDM working.
